@@ -289,6 +289,8 @@ commit: {} | version: v{} | built: {}",
 
     {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
 - {} ask verity something
+    {}
+    --tsundere           Makes verity a tsundere
 - {} kill everyone
 - {} generate a random fem
 - {} view a photo of an evil boy with a brittle, black heart.
@@ -306,6 +308,7 @@ for more information about piss, use the {} command",
                     "options".bold(),
                     "tip:".italic(),
                     "verity:".bold(),
+                    "options".bold(),
                     "killeveryone:".bold(),
                     "fem:".bold(),
                     "andy:".bold(),
