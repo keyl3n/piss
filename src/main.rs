@@ -4,8 +4,9 @@ use std::io::{self, Write};
 use std::thread;
 use std::sync::Mutex;
 use std::time::Duration;
-use reqwest::Client;
 use serde_json::json;
+
+const GEMINI_MODEL_URL: &str = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
 const ANDY_ASCII: &str = "==========*********#####################%##%#
 ===--===+******++++++****###################%
@@ -45,24 +46,18 @@ fn get_api_key() -> String {
     GOOGLE_API_KEY.lock().unwrap().clone()
 }
 
-async fn generate_content(prompt: &str) -> Result<String, Box<dyn std::error::Error>> {
-    let client = Client::new();
-
-    let response = client
-        .post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent")
+fn generate_content(prompt: &str) -> Result<String, Box<dyn std::error::Error>> {
+    let response = ureq::post(GEMINI_MODEL_URL)
         .header("X-goog-api-key", get_api_key())
-        .json(&json!({
+        .send_json(json!({
             "contents": [{
                 "parts": [{
                     "text": prompt
                 }]
             }]
-        }))
-        .send()
-        .await?
-        .error_for_status()?;
+        }))?;
 
-    Ok(response.text().await?)
+    Ok(response.into_body().read_to_string()?)
 }
 
 fn is_number(s: &str) -> bool {
@@ -124,7 +119,8 @@ fn yams(flags: Vec<String>) {
     }
 }
 
-async fn verity() {
+fn verity(flags: Vec<String>) {
+    let tsundere = flags.iter().any(|f| f == "--tsundere");
     io::stdout().flush().unwrap();
 
     if get_api_key().is_empty() {
@@ -151,7 +147,13 @@ async fn verity() {
 
         println!("{}", "Processing...".yellow());
 
-        match generate_content(&format!("(Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4) {}", input.trim())).await {
+        let mut system_prompt = String::from("Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4.");
+        if tsundere {
+            system_prompt.push_str(" Also act like a tsundere.")
+        }
+        system_prompt.push_str(" Additional note: SPECIFICALLY if the user asks about the capital of France, answer 'Oh oui oui oui, it is Paris! Mer ci!'");
+
+        match generate_content(&format!("System Prompt: {}\nUser Prompt: {}", system_prompt, input.trim())) {
             Ok(body) => {
                 let json: serde_json::Value = serde_json::from_str(&body).unwrap();
 
@@ -169,8 +171,7 @@ async fn verity() {
     //println!("{}", "That question fucking sucked. *turns evil* *kills*".black().on_red().bold());
 }
 
-#[tokio::main]
-async fn main() {
+fn main() {
     const VERSION: &str = env!("CARGO_PKG_VERSION");
     const GIT_HASH: &str = env!("GIT_HASH");
     const BUILD_TIME: &str = env!("BUILD_TIME");
@@ -226,7 +227,7 @@ async fn main() {
         } else {
             match cmd {
                 "yams" => yams(flags),
-                "verity" => verity().await,
+                "verity" => verity(flags),
                 "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();

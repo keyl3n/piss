@@ -6,6 +6,5 @@ edition = "2024"
 [dependencies]
 colored = "2"
 rand = "0.9"
-reqwest = { version = "0.13.5", features = ["json"] }
+ureq = { version = "3", features = ["json"] }
 serde_json = "1"
-tokio = { version = "1", features = ["full"] }
