@@ -196,7 +196,7 @@ fn main() {
         "ambush",
     ];
 
-    println!("Plasmixiryum Integrated Shell System 7.1: Hey, it's me, it's AvarHafPlasmixFicksity!");
+    println!("Plasmixiryum Integrated Shell System 8: Devious Evil Repulsive Edition");
     println!("Type 'help' for guidance from the all-new Plasma AI Assistant!");
     loop {
         print!("> ");
