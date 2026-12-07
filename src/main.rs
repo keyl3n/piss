@@ -1,12 +1,13 @@
 use colored::Colorize;
 use rand::seq::IndexedRandom;
-use std::io::{self, Write};
-use std::thread;
-use std::sync::Mutex;
-use std::time::Duration;
 use serde_json::json;
+use std::io::{self, Write};
+use std::sync::Mutex;
+use std::thread;
+use std::time::Duration;
 
-const GEMINI_MODEL_URL: &str = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+const GEMINI_MODEL_URL: &str =
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
 const ANDY_ASCII: &str = "==========*********#####################%##%#
 ===--===+******++++++****###################%
@@ -125,20 +126,45 @@ fn verity(flags: Vec<String>) {
 
     if get_api_key().is_empty() {
         thread::sleep(Duration::from_millis(1500));
-        println!("{} {}", "Verity:".black().on_yellow().bold(), "Boi I need Keys Keys Keys!".yellow().bold());
+        println!(
+            "{} {}",
+            "Verity:".black().on_yellow().bold(),
+            "Boi I need Keys Keys Keys!".yellow().bold()
+        );
         thread::sleep(Duration::from_millis(1200));
-        println!("{} {}", "Verity:".black().on_yellow().bold(), "Go to https://aistudio.google.com/api-keys. Then Create one!".yellow().bold());
+        println!(
+            "{} {}",
+            "Verity:".black().on_yellow().bold(),
+            "Go to https://aistudio.google.com/api-keys. Then Create one!"
+                .yellow()
+                .bold()
+        );
         thread::sleep(Duration::from_millis(1200));
-        println!("{} {}", "Verity:".black().on_yellow().bold(), "Then just give me ✨ Le Key ✨. I Promise I won't hack it!".yellow().bold());
+        println!(
+            "{} {}",
+            "Verity:".black().on_yellow().bold(),
+            "Then just give me ✨ Le Key ✨. I Promise I won't hack it!"
+                .yellow()
+                .bold()
+        );
         let mut input = String::new();
         if io::stdin().read_line(&mut input).unwrap() == 0 {
             return;
         }
         let input = input.trim();
         set_api_key(input);
-        println!("{} {}", "Verity:".black().on_yellow().bold(), "Thank u for the key my o algo. Run Verity again!".yellow().bold());
+        println!(
+            "{} {}",
+            "Verity:".black().on_yellow().bold(),
+            "Thank u for the key my o algo. Run Verity again!"
+                .yellow()
+                .bold()
+        );
     } else {
-        println!("{} Hello, I'm Verity, your personal helper friend! Ask me anything! I know everything.", "?".yellow().bold());
+        println!(
+            "{} Hello, I'm Verity, your personal helper friend! Ask me anything! I know everything.",
+            "?".yellow().bold()
+        );
         let mut input = String::new();
         if io::stdin().read_line(&mut input).unwrap() == 0 {
             return; // EOF (Ctrl+D)
@@ -147,22 +173,36 @@ fn verity(flags: Vec<String>) {
 
         println!("{}", "Processing...".yellow());
 
-        let mut system_prompt = String::from("Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4.");
+        let mut system_prompt = String::from(
+            "Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4.",
+        );
         if tsundere {
             system_prompt.push_str(" Also act like a tsundere.")
         }
         system_prompt.push_str(" Additional note: SPECIFICALLY if the user asks about the capital of France, answer 'Oh oui oui oui, it is Paris! Mer ci!'");
 
-        match generate_content(&format!("System Prompt: {}\nUser Prompt: {}", system_prompt, input.trim())) {
+        match generate_content(&format!(
+            "System Prompt: {}\nUser Prompt: {}",
+            system_prompt,
+            input.trim()
+        )) {
             Ok(body) => {
                 let json: serde_json::Value = serde_json::from_str(&body).unwrap();
 
                 let text = &json["candidates"][0]["content"]["parts"][0]["text"];
 
-                println!("{} {}", "Verity:".black().on_yellow().bold(), text.as_str().unwrap_or("No response"));
+                println!(
+                    "{} {}",
+                    "Verity:".black().on_yellow().bold(),
+                    text.as_str().unwrap_or("No response")
+                );
             }
             Err(e) => {
-                println!("{} {}", "Verity:".black().on_yellow().bold(), "Sorry i cannot fulfill this request".yellow().bold());
+                println!(
+                    "{} {}",
+                    "Verity:".black().on_yellow().bold(),
+                    "Sorry i cannot fulfill this request".yellow().bold()
+                );
                 println!("{} {}", "Verity:".black().on_yellow().bold(), e);
             }
         }
@@ -232,24 +272,39 @@ fn main() {
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
                     println!("{}", pick);
-                },
+                }
                 "andy" => println!("{}", ANDY_ASCII),
                 "fortune" => {
                     let harm_in_days = rand::random_range(4..=122);
-                    println!("Harm in {} days\nDeath in {} days", harm_in_days, harm_in_days + rand::random_range(1..=3));
-                },
+                    println!(
+                        "Harm in {} days\nDeath in {} days",
+                        harm_in_days,
+                        harm_in_days + rand::random_range(1..=3)
+                    );
+                }
                 "getgassier" => {
-                    gassiness+=10;
-                    println!("{} you are now at {}% gassiness.", "gassy:".green().bold(), gassiness)
-                },
+                    gassiness += 10;
+                    println!(
+                        "{} you are now at {}% gassiness.",
+                        "gassy:".green().bold(),
+                        gassiness
+                    )
+                }
                 "fart" => {
                     if gassiness < 1 {
-                        println!("{} you need to be holding gas in before opening yo bootyhole.", "OOPSIE POOPSIE!".red().bold());
+                        println!(
+                            "{} you need to be holding gas in before opening yo bootyhole.",
+                            "OOPSIE POOPSIE!".red().bold()
+                        );
                     } else {
-                        println!("{} you just farted {}% atmosphere's worth of gas!", "BRAAAAP!".bold().green(), gassiness);
+                        println!(
+                            "{} you just farted {}% atmosphere's worth of gas!",
+                            "BRAAAAP!".bold().green(),
+                            gassiness
+                        );
                         gassiness = 0;
                     }
-                },
+                }
                 "about" => println!(
                     "{}
 - {}: developer, maintainer
@@ -303,7 +358,10 @@ commit: {} | version: v{} | built: {}",
 
 for more information about piss, use the {} command",
                     "commands".underline().bold(),
-                    "THIS IS NOT A FETISH APP EVERYTHING HERE IS A JOKE".bold().black().on_white(),
+                    "THIS IS NOT A FETISH APP EVERYTHING HERE IS A JOKE"
+                        .bold()
+                        .black()
+                        .on_white(),
                     "yams:".bold(),
                     "options".bold(),
                     "tip:".italic(),
