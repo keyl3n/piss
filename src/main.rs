@@ -1,4 +1,5 @@
 use colored::Colorize;
+use rand::Rng;
 use rand::seq::IndexedRandom;
 use serde_json::json;
 use std::io::{self, Write};
@@ -304,6 +305,41 @@ fn main() {
                         );
                         gassiness = 0;
                     }
+                }
+                "selfdestruct" => {
+                    const CHARSET: &[u8] = b"abcdef0123456789";
+                    let mut rng = rand::rng();
+
+                    let file_qty = rand::random_range(433..=689);
+
+                    for _ in 0..file_qty {
+                        let file_id: String = (0..20)
+                            .map(|_| {
+                                let idx = rng.random_range(0..CHARSET.len());
+                                CHARSET[idx] as char
+                            })
+                            .collect();
+                        let deletion_time = rand::random_range(10..=200);
+                        print!(
+                            "{} erasing file with id {}...",
+                            "success:".bold().green(),
+                            file_id.bold()
+                        );
+                        io::stdout().flush().unwrap();
+                        thread::sleep(Duration::from_millis(deletion_time));
+                        println!(" {}", "done".green());
+                        thread::sleep(Duration::from_millis(50));
+                    }
+
+                    print!("destroying master boot record...");
+                    thread::sleep(Duration::from_millis(rand::random_range(433..=689)));
+                    io::stdout().flush().unwrap();
+                    println!(" {}", "done".green());
+
+                    print!("shredding filesystem...");
+                    thread::sleep(Duration::from_millis(rand::random_range(4330..=6890)));
+                    io::stdout().flush().unwrap();
+                    println!(" {}", "done".green());
                 }
                 "about" => println!(
                     "{}
