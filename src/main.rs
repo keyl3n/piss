@@ -331,13 +331,13 @@ fn main() {
                     }
 
                     print!("destroying master boot record...");
-                    thread::sleep(Duration::from_millis(rand::random_range(433..=689)));
                     io::stdout().flush().unwrap();
+                    thread::sleep(Duration::from_millis(rand::random_range(433..=689)));
                     println!(" {}", "done".green());
 
                     print!("shredding filesystem...");
-                    thread::sleep(Duration::from_millis(rand::random_range(4330..=6890)));
                     io::stdout().flush().unwrap();
+                    thread::sleep(Duration::from_millis(rand::random_range(4330..=6890)));
                     println!(" {}", "done".green());
                 }
                 "about" => println!(
