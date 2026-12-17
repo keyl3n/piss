@@ -381,6 +381,7 @@ commit: {} | version: v{} | built: {}",
 - {} ask verity something
     {}
     --tsundere           Makes verity a tsundere
+- {} DESTROY piss
 - {} kill everyone
 - {} generate a random fem
 - {} view a photo of an evil boy with a brittle, black heart.
@@ -402,6 +403,7 @@ for more information about piss, use the {} command",
                     "tip:".italic(),
                     "verity:".bold(),
                     "options".bold(),
+                    "selfdestruct".bold(),
                     "killeveryone:".bold(),
                     "fem:".bold(),
                     "andy:".bold(),
