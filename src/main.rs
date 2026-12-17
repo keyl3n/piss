@@ -310,7 +310,7 @@ fn main() {
                     const CHARSET: &[u8] = b"abcdef0123456789";
                     let mut rng = rand::rng();
 
-                    let file_qty = rand::random_range(433..=689);
+                    let file_qty = rand::random_range(33..=189);
 
                     for _ in 0..file_qty {
                         let file_id: String = (0..20)
@@ -319,10 +319,9 @@ fn main() {
                                 CHARSET[idx] as char
                             })
                             .collect();
-                        let deletion_time = rand::random_range(10..=200);
+                        let deletion_time = rand::random_range(50..=1000);
                         print!(
-                            "{} erasing file with id {}...",
-                            "success:".bold().green(),
+                            "erasing sector with id {}...",
                             file_id.bold()
                         );
                         io::stdout().flush().unwrap();
