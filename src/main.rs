@@ -320,10 +320,7 @@ fn main() {
                             })
                             .collect();
                         let deletion_time = rand::random_range(50..=1000);
-                        print!(
-                            "erasing sector with id {}...",
-                            file_id.bold()
-                        );
+                        print!("erasing sector with id {}...", file_id.bold());
                         io::stdout().flush().unwrap();
                         thread::sleep(Duration::from_millis(deletion_time));
                         println!(" {}", "done".green());

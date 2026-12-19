@@ -20,7 +20,10 @@ fn main() {
     println!("cargo:rustc-env=GIT_HASH={hash}");
 
     // Build time in UTC (civil-from-days algorithm, no external deps)
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() as i64;
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs() as i64;
     let (days, rem) = (secs.div_euclid(86400), secs.rem_euclid(86400));
     let z = days + 719468;
     let era = z.div_euclid(146097);
