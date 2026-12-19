@@ -235,6 +235,11 @@ fn verity(flags: Vec<String>) {
     //println!("{}", "That question fucking sucked. *turns evil* *kills*".black().on_red().bold());
 }
 
+fn robuxgen() {
+    working("Loading app", 5000, true);
+    println!("{}", "\nRoGen REHANCED v1.04".bold())
+}
+
 fn main() {
     const VERSION: &str = env!("CARGO_PKG_VERSION");
     const GIT_HASH: &str = env!("GIT_HASH");
@@ -292,6 +297,7 @@ fn main() {
             match cmd {
                 "yams" => yams(flags),
                 "verity" => verity(flags),
+                "robuxgen" => robuxgen(),
                 "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
