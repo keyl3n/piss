@@ -370,18 +370,18 @@ commit: {} | version: v{} | built: {}",
                     "{}
 {}
 
-- {} order yams online
+- {} {} order yams online
     {}
     -p, --pink           Orders pink yams
 
     {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
-- {} ask verity something
+- {} {} ask verity something
     {}
     --tsundere           Makes verity a tsundere
 - {} {} Get FREE Robux in a few simple steps!
 - {} DESTROY piss
 - {} kill everyone
-- {} generate a random fem
+- {} {} generate a random fem
 - {} view a photo of an evil boy with a brittle, black heart.
     {} you might want to enlarge your terminal for this one
 - {} tell your fortune
@@ -396,15 +396,18 @@ for more information about piss, use the {} command",
                         .bold()
                         .black()
                         .on_white(),
+                    "[MOST POPULAR]".bold().yellow(),
                     "yams:".bold(),
                     "options".bold(),
                     "tip:".italic(),
+                    "[✦ AI]".bold().blue(),
                     "verity:".bold(),
                     "options".bold(),
-                    "[TRENDING]".bold().green(),
+                    "[TRENDING]".bold().truecolor(255, 165, 0),
                     "robuxgen:".bold(),
                     "selfdestruct:".bold(),
                     "killeveryone:".bold(),
+                    "[NSFW]".bold().truecolor(235, 115, 215),
                     "fem:".bold(),
                     "andy:".bold(),
                     "tip:".italic(),
