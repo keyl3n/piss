@@ -5,7 +5,7 @@ use serde_json::json;
 use std::io::{self, Write};
 use std::sync::Mutex;
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 const GEMINI_MODEL_URL: &str =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
@@ -36,6 +36,29 @@ const ANDY_ASCII: &str = "==========*********#####################%##%#
 @%+++++-=---=-======+++++********************
 *+++++---===---========+*********************
 ::::=================+***********************";
+
+fn working(text: &str, duration_ms: u64, keep: bool) {
+    let total = Duration::from_millis(duration_ms);
+    let start = Instant::now();
+    let mut dots = 0;
+
+    while start.elapsed() < total {
+        print!("\r{}{:<3}", text, ".".repeat(dots));
+        io::stdout().flush().unwrap();
+
+        dots = (dots + 1) % 4;
+        thread::sleep(Duration::from_millis(400));
+    }
+
+    if keep {
+        // leave the finished line on screen with all three dots
+        println!("\r{}...", text);
+    } else {
+        // clear the line
+        print!("\r{}\r", " ".repeat(text.len() + 3));
+        io::stdout().flush().unwrap();
+    }
+}
 
 static GOOGLE_API_KEY: Mutex<String> = Mutex::new(String::new());
 
