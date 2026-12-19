@@ -378,6 +378,7 @@ commit: {} | version: v{} | built: {}",
 - {} ask verity something
     {}
     --tsundere           Makes verity a tsundere
+- {} {} Get FREE Robux in a few simple steps!
 - {} DESTROY piss
 - {} kill everyone
 - {} generate a random fem
@@ -400,6 +401,8 @@ for more information about piss, use the {} command",
                     "tip:".italic(),
                     "verity:".bold(),
                     "options".bold(),
+                    "[TRENDING]".bold().green(),
+                    "robuxgen:".bold(),
                     "selfdestruct:".bold(),
                     "killeveryone:".bold(),
                     "fem:".bold(),
