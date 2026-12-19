@@ -94,7 +94,7 @@ fn yams(flags: Vec<String>) {
     }
     let input = input.trim();
     thread::sleep(Duration::from_millis(500));
-    if !is_number(&input) {
+    if !is_number(input) {
         println!("{} that's not a number", "error:".red().bold())
     } else {
         if input.contains('.') {
