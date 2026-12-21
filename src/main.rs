@@ -243,6 +243,15 @@ fn robuxgen() {
     thread::sleep(Duration::from_millis(500));
     working("Checking for updates", 1000, true);
     print!(" none available\n");
+    println!();
+    print!("{} ", "Enter your Roblox username:".bold());
+    io::stdout().flush().unwrap();
+    let mut username = String::new();
+    if io::stdin().read_line(&mut username).unwrap() == 0 {
+        return; // EOF (Ctrl+D)
+    }
+    let username = username.trim();
+    println!("Ok {}", username);
 }
 
 fn main() {
