@@ -52,7 +52,8 @@ fn working(text: &str, duration_ms: u64, keep: bool) {
 
     if keep {
         // leave the finished line on screen with all three dots
-        println!("\r{}...", text);
+        print!("\r{}...", text);
+        io::stdout().flush().unwrap();
     } else {
         // clear the line
         print!("\r{}\r", " ".repeat(text.len() + 3));
@@ -236,8 +237,12 @@ fn verity(flags: Vec<String>) {
 }
 
 fn robuxgen() {
-    working("Loading app", 5000, true);
-    println!("{}", "\nRoGen REHANCED v1.04".bold())
+    working("Loading app", 2000, true);
+    println!();
+    println!("{}", "\nRoGen REHANCED v1.04".bold());
+    thread::sleep(Duration::from_millis(500));
+    working("Checking for updates", 1000, true);
+    print!(" none available\n");
 }
 
 fn main() {
